@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Your cart — Pankh sanitary pads</title>
+  <meta name="description" content="Review your Pankh organic sanitary pads cart and complete demo checkout with discreet delivery.">
+  <meta name="theme-color" content="#2b0b17">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Your cart — PANKH">
+  <meta property="og:description" content="Discreet, eco-friendly delivery right to your doorstep.">
+  <meta property="og:image" content="https://pankh-nine.vercel.app/images/og-preview.jpg">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="brand">PANKH</a>
+    <span class="nav-right">
+      <a href="index.html#brand-story">Brand Story</a>
+      <a href="index.html#shop">Collection</a>
+      <a href="cart.html" class="cart-link" aria-current="page">Cart (<b id="navCount">0</b>)</a>
+    </span>
+  </nav>
+
+  <main class="page">
+    <header class="page-head">
+      <h1>Your cart</h1>
+      <p class="subtitle">Discreet, eco-friendly delivery right to your doorstep.</p>
+    </header>
+
+    <!-- Empty Cart View -->
+    <section id="emptyState" class="card empty-card" hidden>
+      <h2>Your bag is empty</h2>
+      <p>Looks like you haven&rsquo;t added any Pankh packs yet.</p>
+      <div class="quick-grid" id="emptyQuickAdd"></div>
+      <a href="index.html#shop" class="btn-primary">Browse collection</a>
+    </section>
+
+    <!-- Cart + Checkout View -->
+    <div id="checkoutWrap" class="checkout-layout" hidden>
+      <div class="left-col">
+        <!-- Cart Items -->
+        <section class="card" aria-labelledby="itemsHeading">
+          <div class="card-head">
+            <h2 id="itemsHeading">Selected packs</h2>
+            <button type="button" id="clearCartBtn" class="text-btn">Clear cart</button>
+          </div>
+          <div id="shippingBar" class="ship-bar" aria-live="polite"></div>
+          <ul id="cartList" class="cart-list"></ul>
+          <div id="upsellWrap" class="upsell" hidden>
+            <p class="upsell-title">Complete your care kit</p>
+            <div id="upsellRow" class="upsell-row"></div>
+          </div>
+        </section>
+
+        <!-- Delivery Details -->
+        <section class="card" aria-labelledby="addrHeading">
+          <h2 id="addrHeading">Delivery address</h2>
+          <form id="checkoutForm" novalidate>
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="fullName">Full name</label>
+                <input id="fullName" name="fullName" type="text" autocomplete="name" placeholder="e.g. Priya Sharma" required>
+                <span class="err" data-err="fullName"></span>
+              </div>
+              <div class="field">
+                <label for="phone">Mobile number</label>
+                <input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit mobile" required>
+                <span class="err" data-err="phone"></span>
+              </div>
+              <div class="field">
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                <span class="err" data-err="email"></span>
+              </div>
+              <div class="field span-2">
+                <label for="address">House / Flat &amp; Street address</label>
+                <input id="address" name="address" type="text" autocomplete="street-address" placeholder="Flat 402, Lotus Residency, MG Road" required>
+                <span class="err" data-err="address"></span>
+              </div>
+              <div class="field">
+                <label for="city">City</label>
+                <input id="city" name="city" type="text" autocomplete="address-level2" placeholder="Mumbai" required>
+                <span class="err" data-err="city"></span>
+              </div>
+              <div class="field">
+                <label for="state">State</label>
+                <input id="state" name="state" type="text" autocomplete="address-level1" placeholder="Maharashtra" required>
+                <span class="err" data-err="state"></span>
+              </div>
+              <div class="field">
+                <label for="pincode">PIN code</label>
+                <input id="pincode" name="pincode" type="text" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="400001" required>
+                <span class="err" data-err="pincode"></span>
+              </div>
+            </div>
+
+            <!-- Payment Methods -->
+            <fieldset class="pay-section">
+              <legend>Payment method</legend>
+              <p class="demo-note">Demo checkout &mdash; no real money will be charged. Do not enter real card details.</p>
+
+              <!-- UPI -->
+              <label class="pay-option" data-pay="upi">
+                <input type="radio" name="payment" value="upi" checked>
+                <span class="pay-radio" aria-hidden="true"></span>
+                <span class="pay-meta">
+                  <strong>UPI</strong>
+                  <small>GPay, PhonePe, Paytm, BHIM</small>
+                </span>
+                <span class="pay-badge">Fastest</span>
+              </label>
+              <div class="pay-panel" data-panel="upi">
+                <div class="upi-apps" role="group" aria-label="Choose UPI app">
+                  <button type="button" class="chip active" data-upi="okaxis">GPay</button>
+                  <button type="button" class="chip" data-upi="ybl">PhonePe</button>
+                  <button type="button" class="chip" data-upi="paytm">Paytm</button>
+                  <button type="button" class="chip" data-upi="upi">BHIM</button>
+                </div>
+                <div class="field">
+                  <label for="upiId">UPI ID</label>
+                  <input id="upiId" name="upiId" type="text" placeholder="yourname@okaxis" autocomplete="off">
+                  <span class="err" data-err="upiId"></span>
+                </div>
+              </div>
+
+              <!-- Card -->
+              <label class="pay-option" data-pay="card">
+                <input type="radio" name="payment" value="card">
+                <span class="pay-radio" aria-hidden="true"></span>
+                <span class="pay-meta">
+                  <strong>Credit / Debit Card</strong>
+                  <small>Visa, Mastercard, RuPay</small>
+                </span>
+              </label>
+              <div class="pay-panel" data-panel="card" hidden>
+                <div class="form-grid">
+                  <div class="field span-2">
+                    <label for="cardNum">Card number</label>
+                    <input id="cardNum" name="cardNum" type="text" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" autocomplete="off">
+                    <span class="err" data-err="cardNum"></span>
+                  </div>
+                  <div class="field span-2">
+                    <label for="cardName">Name on card</label>
+                    <input id="cardName" name="cardName" type="text" placeholder="PRIYA SHARMA" autocomplete="off">
+                    <span class="err" data-err="cardName"></span>
+                  </div>
+                  <div class="field">
+                    <label for="cardExp">Expiry (MM/YY)</label>
+                    <input id="cardExp" name="cardExp" type="text" inputmode="numeric" maxlength="5" placeholder="08/29" autocomplete="off">
+                    <span class="err" data-err="cardExp"></span>
+                  </div>
+                  <div class="field">
+                    <label for="cardCvv">CVV</label>
+                    <input id="cardCvv" name="cardCvv" type="password" inputmode="numeric" maxlength="4" placeholder="123" autocomplete="off">
+                    <span class="err" data-err="cardCvv"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Net Banking -->
+              <label class="pay-option" data-pay="netbanking">
+                <input type="radio" name="payment" value="netbanking">
+                <span class="pay-radio" aria-hidden="true"></span>
+                <span class="pay-meta">
+                  <strong>Net Banking</strong>
+                  <small>All major Indian banks</small>
+                </span>
+              </label>
+              <div class="pay-panel" data-panel="netbanking" hidden>
+                <div class="field">
+                  <label for="bankSelect">Select bank</label>
+                  <select id="bankSelect" name="bankSelect">
+                    <option value="">Choose your bank</option>
+                    <option value="State Bank of India">State Bank of India (SBI)</option>
+                    <option value="HDFC Bank">HDFC Bank</option>
+                    <option value="ICICI Bank">ICICI Bank</option>
+                    <option value="Axis Bank">Axis Bank</option>
+                    <option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
+                    <option value="Punjab National Bank">Punjab National Bank (PNB)</option>
+                    <option value="Bank of Baroda">Bank of Baroda</option>
+                  </select>
+                  <span class="err" data-err="bankSelect"></span>
+                </div>
+              </div>
+
+              <!-- Cash on Delivery -->
+              <label class="pay-option" data-pay="cod">
+                <input type="radio" name="payment" value="cod">
+                <span class="pay-radio" aria-hidden="true"></span>
+                <span class="pay-meta">
+                  <strong>Cash on Delivery (COD)</strong>
+                  <small>Pay by cash or UPI when delivered</small>
+                </span>
+                <span class="pay-badge">Free</span>
+              </label>
+              <div class="pay-panel" data-panel="cod" hidden>
+                <p class="cod-info">Pay at your doorstep when your discreetly packed Pankh order arrives. No extra COD fee.</p>
+              </div>
+            </fieldset>
+          </form>
+        </section>
+      </div>
+
+      <!-- Sticky Order Summary -->
+      <aside class="right-col">
+        <section class="card summary-card" aria-labelledby="sumHeading">
+          <h2 id="sumHeading">Order summary</h2>
+
+          <div class="coupon-box">
+            <label for="couponInput">Promo code</label>
+            <div class="coupon-row">
+              <input id="couponInput" type="text" placeholder="Try PANKH10 or FIRST50" autocomplete="off">
+              <button type="button" id="applyCouponBtn" class="btn-outline">Apply</button>
+            </div>
+            <p id="couponMsg" class="coupon-msg" aria-live="polite"></p>
+          </div>
+
+          <dl class="totals">
+            <div><dt>Subtotal (<span id="sumQty">0</span> items)</dt><dd id="sumSub">₹0</dd></div>
+            <div id="mrpSaveRow" class="save-row" hidden><dt>Pack savings</dt><dd id="sumSave">-₹0</dd></div>
+            <div id="couponRow" class="save-row" hidden><dt>Promo (<span id="couponTag"></span>) <button type="button" id="removeCouponBtn" class="inline-remove">Remove</button></dt><dd id="sumDiscount">-₹0</dd></div>
+            <div><dt>Delivery</dt><dd id="sumShip">₹49</dd></div>
+            <div class="grand"><dt>Total payable</dt><dd id="sumTotal">₹0</dd></div>
+          </dl>
+
+          <button type="submit" form="checkoutForm" id="placeOrderBtn" class="btn-primary btn-full">Place order</button>
+          <p class="trust-note">100% organic cotton &middot; Plain discreet box &middot; Free delivery above ₹499</p>
+        </section>
+      </aside>
+    </div>
+
+    <!-- Order Confirmation View -->
+    <section id="confirmState" class="card confirm-card" hidden aria-live="polite">
+      <div class="confirm-icon" aria-hidden="true">&#10003;</div>
+      <h2>Order confirmed!</h2>
+      <p class="confirm-sub">Thank you for choosing Pankh. This was a demo order &mdash; no payment was charged.</p>
+      <div id="confirmDetails" class="confirm-details"></div>
+      <div class="confirm-actions">
+        <a href="index.html" class="btn-primary">Back to home</a>
+        <a href="index.html#shop" class="btn-outline">Shop again</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cart-footer">
+    <p>&copy; 2026 PANKH. Soft care for your period days.</p>
+    <nav class="cart-footer-links" aria-label="Footer links">
+      <a href="index.html">Home</a>
+      <a href="index.html#why-pankh">Why Pankh</a>
+      <a href="index.html#brand-story">Our story</a>
+      <a href="index.html#faq">FAQs</a>
+    </nav>
+  </footer>
+
+  <script src="cart.js"></script>
+</body>
+</html>
